@@ -1,0 +1,51 @@
+{
+  "name": "metsoft/bot-challenge",
+  "description": "N/A",
+  "type": "magento2-module",
+  "require": {
+    "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+    "magento/framework": "*",
+    "geoip2/geoip2": "^2.13",
+    "psr/log": "^2.0 || ^3.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6 || ^10.5"
+  },
+  "license": [
+    "Massachusetts Institute of Technology License (MITL)"
+  ],
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://repo.magento.com/"
+    }
+  ],
+  "authors": [
+    {
+      "email": "joe@metsoft.io",
+      "name": "Joe Metcalfe",
+      "homepage": "https://metsoft.io",
+      "role": "Developer"
+    }
+  ],
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Metsoft\\BotChallenge\\": ""
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Metsoft\\BotChallenge\\Test\\Unit\\": "Test/Unit/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "magento/composer-dependency-version-audit-plugin": true,
+      "magento/magento-composer-installer": false,
+      "php-http/discovery": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <default>
+        <botchallenge>
+            <general>
+                <enabled>0</enabled>
+                <cookie_ttl>1440</cookie_ttl>
+                <geoip_cron_schedule>0 3 * * *</geoip_cron_schedule>
+            </general>
+            <providers>
+                <active_provider>recaptcha_v2</active_provider>
+                <recaptcha_v3_threshold>0.5</recaptcha_v3_threshold>
+            </providers>
+            <advanced>
+                <match_mode>any</match_mode>
+            </advanced>
+        </botchallenge>
+    </default>
+</config>

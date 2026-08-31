@@ -1,0 +1,7 @@
+composer.phar
+/vendor/
+.idea
+composer.lock
+.vscode
+/.php-cs-fixer.cache
+/app/etc/vendor_path.php

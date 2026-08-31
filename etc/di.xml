@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <preference for="Metsoft\BotChallenge\Api\Provider\ProviderPoolInterface" type="Metsoft\BotChallenge\Model\Provider\Pool"/>
+
+    <!-- Per-provider siteverify verifiers: same request shape, different endpoint -->
+    <virtualType name="Metsoft\BotChallenge\Model\Verification\RecaptchaV2Verifier" type="Metsoft\BotChallenge\Model\Verification\SiteVerifyVerifier">
+        <arguments>
+            <argument name="endpoint" xsi:type="string">https://www.google.com/recaptcha/api/siteverify</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Verification\RecaptchaV3Verifier" type="Metsoft\BotChallenge\Model\Verification\RecaptchaV3Verifier">
+        <arguments>
+            <argument name="endpoint" xsi:type="string">https://www.google.com/recaptcha/api/siteverify</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Verification\TurnstileVerifier" type="Metsoft\BotChallenge\Model\Verification\SiteVerifyVerifier">
+        <arguments>
+            <argument name="endpoint" xsi:type="string">https://challenges.cloudflare.com/turnstile/v0/siteverify</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Verification\HCaptchaVerifier" type="Metsoft\BotChallenge\Model\Verification\SiteVerifyVerifier">
+        <arguments>
+            <argument name="endpoint" xsi:type="string">https://api.hcaptcha.com/siteverify</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- Provider instances: code/label/verifier bound per provider -->
+    <virtualType name="Metsoft\BotChallenge\Model\Provider\RecaptchaV2Instance" type="Metsoft\BotChallenge\Model\Provider\Recaptcha\V2">
+        <arguments>
+            <argument name="verifier" xsi:type="object">Metsoft\BotChallenge\Model\Verification\RecaptchaV2Verifier</argument>
+            <argument name="code" xsi:type="string">recaptcha_v2</argument>
+            <argument name="label" xsi:type="string">Google reCAPTCHA v2</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Provider\RecaptchaV3Instance" type="Metsoft\BotChallenge\Model\Provider\Recaptcha\V3">
+        <arguments>
+            <argument name="verifier" xsi:type="object">Metsoft\BotChallenge\Model\Verification\RecaptchaV3Verifier</argument>
+            <argument name="code" xsi:type="string">recaptcha_v3</argument>
+            <argument name="label" xsi:type="string">Google reCAPTCHA v3</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Provider\TurnstileInstance" type="Metsoft\BotChallenge\Model\Provider\Turnstile">
+        <arguments>
+            <argument name="verifier" xsi:type="object">Metsoft\BotChallenge\Model\Verification\TurnstileVerifier</argument>
+            <argument name="code" xsi:type="string">turnstile</argument>
+            <argument name="label" xsi:type="string">Cloudflare Turnstile</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Metsoft\BotChallenge\Model\Provider\HCaptchaInstance" type="Metsoft\BotChallenge\Model\Provider\HCaptcha">
+        <arguments>
+            <argument name="verifier" xsi:type="object">Metsoft\BotChallenge\Model\Verification\HCaptchaVerifier</argument>
+            <argument name="code" xsi:type="string">hcaptcha</argument>
+            <argument name="label" xsi:type="string">hCaptcha</argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Metsoft\BotChallenge\Model\Provider\Pool">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="recaptcha_v2" xsi:type="object">Metsoft\BotChallenge\Model\Provider\RecaptchaV2Instance</item>
+                <item name="recaptcha_v3" xsi:type="object">Metsoft\BotChallenge\Model\Provider\RecaptchaV3Instance</item>
+                <item name="turnstile" xsi:type="object">Metsoft\BotChallenge\Model\Provider\TurnstileInstance</item>
+                <item name="hcaptcha" xsi:type="object">Metsoft\BotChallenge\Model\Provider\HCaptchaInstance</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Rule engine: fields readable from the request context, operators to compare them -->
+    <type name="Metsoft\BotChallenge\Model\Rule\FieldPool">
+        <arguments>
+            <argument name="fields" xsi:type="array">
+                <item name="country" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Field\Country</item>
+                <item name="asn" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Field\Asn</item>
+                <item name="asn_organization" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Field\AsnOrganization</item>
+                <item name="user_agent" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Field\UserAgent</item>
+                <item name="ip" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Field\Ip</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Metsoft\BotChallenge\Model\Rule\OperatorPool">
+        <arguments>
+            <argument name="operators" xsi:type="array">
+                <item name="equals" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Operator\Equals</item>
+                <item name="contains" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Operator\Contains</item>
+                <item name="regex" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Operator\Regex</item>
+                <item name="in_list" xsi:type="object">Metsoft\BotChallenge\Model\Rule\Operator\InList</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>

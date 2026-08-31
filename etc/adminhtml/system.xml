@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="metsoft" translate="label" sortOrder="200">
+            <label>Metsoft</label>
+        </tab>
+        <section id="botchallenge" translate="label" type="text" sortOrder="200" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Bot Challenge</label>
+            <tab>metsoft</tab>
+            <resource>Metsoft_BotChallenge::config</resource>
+
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="cookie_ttl" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Verified Cookie Lifetime (minutes)</label>
+                    <comment>How long a visitor is trusted after passing the challenge.</comment>
+                    <validate>validate-number validate-greater-than-zero</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="maxmind_account_id" translate="label" type="text" sortOrder="30" showInDefault="1">
+                    <label>MaxMind Account ID</label>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="maxmind_license_key" translate="label" type="obscure" sortOrder="40" showInDefault="1">
+                    <label>MaxMind License Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="geoip_cron_schedule" translate="label comment" type="text" sortOrder="50" showInDefault="1">
+                    <label>GeoIP Database Update Schedule (cron expression)</label>
+                    <comment>e.g. "0 3 * * *" for daily at 3am. Requires cron:run to be scheduled on the server.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="download_now" translate="label comment" sortOrder="60" showInDefault="1">
+                    <label>GeoIP Database</label>
+                    <comment>Manually trigger a download using the credentials above.</comment>
+                    <frontend_model>Metsoft\BotChallenge\Block\Adminhtml\System\Config\DownloadNow</frontend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="providers" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Captcha Provider</label>
+                <field id="active_provider" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Active Provider</label>
+                    <source_model>Metsoft\BotChallenge\Model\Config\Source\Provider</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+
+                <field id="recaptcha_v2_site_key" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>reCAPTCHA v2 Site Key</label>
+                    <depends>
+                        <field id="active_provider">recaptcha_v2</field>
+                    </depends>
+                </field>
+                <field id="recaptcha_v2_secret_key" translate="label" type="obscure" sortOrder="21" showInDefault="1">
+                    <label>reCAPTCHA v2 Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="active_provider">recaptcha_v2</field>
+                    </depends>
+                </field>
+
+                <field id="recaptcha_v3_site_key" translate="label" type="text" sortOrder="30" showInDefault="1">
+                    <label>reCAPTCHA v3 Site Key</label>
+                    <depends>
+                        <field id="active_provider">recaptcha_v3</field>
+                    </depends>
+                </field>
+                <field id="recaptcha_v3_secret_key" translate="label" type="obscure" sortOrder="31" showInDefault="1">
+                    <label>reCAPTCHA v3 Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="active_provider">recaptcha_v3</field>
+                    </depends>
+                </field>
+                <field id="recaptcha_v3_threshold" translate="label comment" type="text" sortOrder="32" showInDefault="1">
+                    <label>reCAPTCHA v3 Score Threshold</label>
+                    <comment>0.0 (likely bot) to 1.0 (likely human). Requests scoring below this fail verification.</comment>
+                    <validate>validate-number</validate>
+                    <depends>
+                        <field id="active_provider">recaptcha_v3</field>
+                    </depends>
+                </field>
+
+                <field id="turnstile_site_key" translate="label" type="text" sortOrder="40" showInDefault="1">
+                    <label>Cloudflare Turnstile Site Key</label>
+                    <depends>
+                        <field id="active_provider">turnstile</field>
+                    </depends>
+                </field>
+                <field id="turnstile_secret_key" translate="label" type="obscure" sortOrder="41" showInDefault="1">
+                    <label>Cloudflare Turnstile Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="active_provider">turnstile</field>
+                    </depends>
+                </field>
+
+                <field id="hcaptcha_site_key" translate="label" type="text" sortOrder="50" showInDefault="1">
+                    <label>hCaptcha Site Key</label>
+                    <depends>
+                        <field id="active_provider">hcaptcha</field>
+                    </depends>
+                </field>
+                <field id="hcaptcha_secret_key" translate="label" type="obscure" sortOrder="51" showInDefault="1">
+                    <label>hCaptcha Secret Key</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <depends>
+                        <field id="active_provider">hcaptcha</field>
+                    </depends>
+                </field>
+            </group>
+
+            <group id="advanced" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Advanced</label>
+                <field id="protected_paths" translate="label comment" type="textarea" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Protected Route Patterns</label>
+                    <comment>One PCRE regex per line, matched against the request path, e.g. #^/checkout#i. Only requests matching one of these are ever gated.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_paths" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Excluded Path Patterns</label>
+                    <comment>One PCRE regex per line. Always bypasses the gate, even if a protected pattern also matches.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_ips" translate="label comment" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Excluded IP Addresses</label>
+                    <comment>One exact IP address per line.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="excluded_user_agents" translate="label comment" type="textarea" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Excluded User-Agent Patterns</label>
+                    <comment>One PCRE regex per line, e.g. #Googlebot#i to avoid challenging verified search engine crawlers.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="match_mode" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Rule Match Mode</label>
+                    <comment>ANY: flagged as a bot if a single rule matches. ALL: every rule below must match.</comment>
+                    <source_model>Metsoft\BotChallenge\Model\Config\Source\MatchMode</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="rules" translate="label comment" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bot Detection Rules</label>
+                    <comment>Requests matching a protected route are evaluated against these rules using GeoIP country, ASN/organization, and user-agent data.</comment>
+                    <frontend_model>Metsoft\BotChallenge\Block\Adminhtml\System\Config\RulesField</frontend_model>
+                    <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

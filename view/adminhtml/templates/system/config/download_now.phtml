@@ -1,0 +1,22 @@
+<?php
+/** @var \Metsoft\BotChallenge\Block\Adminhtml\System\Config\DownloadNow $block */
+?>
+<?= /* @noEscape */ $block->getButtonHtml() ?>
+<script>
+    require(['jquery'], function ($) {
+        $('#botchallenge_download_now').on('click', function () {
+            $(this).prop('disabled', true);
+            $.ajax({
+                url: '<?= /* @noEscape */ $block->getAjaxUrl() ?>',
+                type: 'POST',
+                data: {form_key: window.FORM_KEY}
+            }).done(function (response) {
+                alert(response.message);
+            }).fail(function () {
+                alert('<?= $block->escapeJs(__('Request failed.')) ?>');
+            }).always(function () {
+                $('#botchallenge_download_now').prop('disabled', false);
+            });
+        });
+    });
+</script>
