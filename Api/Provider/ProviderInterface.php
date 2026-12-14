@@ -18,11 +18,5 @@ interface ProviderInterface
 
     public function getVerifier(): VerifierInterface;
 
-    /**
-     * Data passed to the frontend template to render the widget
-     * (widget JS src, data-sitekey attribute, callback field name, etc).
-     *
-     * @return array<string, mixed>
-     */
-    public function getRenderConfig(): array;
+    public function getRenderConfig(): RenderConfigInterface;
 }

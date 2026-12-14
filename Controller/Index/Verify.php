@@ -29,7 +29,7 @@ class Verify extends Action implements HttpPostActionInterface
     {
         $provider = $this->providerPool->getActive();
         $renderConfig = $provider->getRenderConfig();
-        $token = (string)$this->getRequest()->getParam($renderConfig['tokenField'], '');
+        $token = (string)$this->getRequest()->getParam($renderConfig->getTokenField(), '');
         $returnUrl = $this->returnUrlValidator->sanitize((string)$this->getRequest()->getParam('return_url', ''));
 
         /** @var Redirect $resultRedirect */

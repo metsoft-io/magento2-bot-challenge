@@ -2,7 +2,6 @@
 /** @var \Metsoft\BotChallenge\Block\Challenge $block */
 /** @var \Magento\Framework\Escaper $escaper */
 $config = $block->getRenderConfig();
-$widget = $config['widget'];
 ?>
 <div class="botchallenge-page">
     <h1><?= $block->escapeHtml(__('Please verify you are human')) ?></h1>
@@ -10,15 +9,11 @@ $widget = $config['widget'];
     <form id="botchallenge-form" method="post" action="<?= $block->escapeUrl($block->getVerifyUrl()) ?>">
         <?= /* @noEscape */ $block->getBlockHtml('formkey') ?>
         <input type="hidden" name="return_url" value="<?= $escaper->escapeHtmlAttr($block->getReturnUrl()) ?>"/>
-        <input type="hidden" id="botchallenge-token" name="<?= $escaper->escapeHtmlAttr($config['tokenField']) ?>" value=""/>
-        <?php if ($widget === 'recaptcha_v2'): ?>
-            <div class="g-recaptcha" data-sitekey="<?= $escaper->escapeHtmlAttr($config['siteKey']) ?>" data-callback="botchallengeOnToken"></div>
-        <?php elseif ($widget === 'turnstile'): ?>
-            <div class="cf-turnstile" data-sitekey="<?= $escaper->escapeHtmlAttr($config['siteKey']) ?>" data-callback="botchallengeOnToken"></div>
-        <?php elseif ($widget === 'hcaptcha'): ?>
-            <div class="h-captcha" data-sitekey="<?= $escaper->escapeHtmlAttr($config['siteKey']) ?>" data-callback="botchallengeOnToken"></div>
-        <?php endif; ?>
-        <?php if ($widget !== 'recaptcha_v3'): ?>
+        <input type="hidden" id="botchallenge-token" name="<?= $escaper->escapeHtmlAttr($config->getTokenField()) ?>" value=""/>
+        <?php if ($config->isRenderable()): ?>
+            <div class="<?= $escaper->escapeHtmlAttr($config->getWidgetClass()) ?>"
+                 data-sitekey="<?= $escaper->escapeHtmlAttr($config->getSiteKey()) ?>"
+                 data-callback="botchallengeOnToken"></div>
             <button type="submit"><?= $block->escapeHtml(__('Continue')) ?></button>
         <?php endif; ?>
     </form>
@@ -27,18 +22,6 @@ $widget = $config['widget'];
     function botchallengeOnToken(token) {
         document.getElementById('botchallenge-token').value = token;
     }
-    <?php if ($widget === 'recaptcha_v3'): ?>
-    window.addEventListener('load', function () {
-        grecaptcha.ready(function () {
-            grecaptcha.execute(
-                <?= /* @noEscape */ json_encode($config['siteKey']) ?>,
-                {action: <?= /* @noEscape */ json_encode($config['action']) ?>}
-            ).then(function (token) {
-                botchallengeOnToken(token);
-                document.getElementById('botchallenge-form').submit();
-            });
-        });
-    });
-    <?php endif; ?>
+    <?= /* @noEscape */ $config->getInlineScript() ?>
 </script>
-<script src="<?= $block->escapeUrl($config['scriptSrc']) ?>" async defer></script>
+<script src="<?= $block->escapeUrl($config->getScriptSrc()) ?>" async defer></script>

@@ -7,6 +7,7 @@ namespace Metsoft\BotChallenge\Block;
 use Magento\Framework\View\Element\Template;
 use Magento\Framework\View\Element\Template\Context;
 use Metsoft\BotChallenge\Api\Provider\ProviderPoolInterface;
+use Metsoft\BotChallenge\Api\Provider\RenderConfigInterface;
 
 class Challenge extends Template
 {
@@ -18,10 +19,7 @@ class Challenge extends Template
         parent::__construct($context, $data);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    public function getRenderConfig(): array
+    public function getRenderConfig(): RenderConfigInterface
     {
         return $this->providerPool->getActive()->getRenderConfig();
     }
